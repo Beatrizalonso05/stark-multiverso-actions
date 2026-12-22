@@ -19,7 +19,7 @@ class TestMultiverso(unittest.TestCase):
             "Tierra-838": ["Doctor Strange", "Capitana Marvel"],
             "Tierra-199999": ["Spider-Man", "Ant-Man"],
             "Tierra-120703": ["Spider-Man", "Gwen Stacy"],
-            "Tierra-Mística": ["Doctor Strange", "Wong"]
+            "Tierra-Mística": ["Doctor Strange", "Wong", "Bruja Escarlata"]
         })
 
     def test_contar_heroes(self):
