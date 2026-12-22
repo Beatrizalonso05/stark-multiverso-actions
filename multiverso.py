@@ -36,6 +36,14 @@ def existe_heroe(universo, heroe):
     return heroe in obtener_heroes(universo)
 
 
+def eliminar_heroe(universo, heroe):
+    """Retira un héroe de un universo. Devuelve True si lo elimina y False si no existe."""
+    if heroe in obtener_heroes(universo):
+        universos[universo].remove(heroe)
+        return True
+    return False
+
+
 if __name__ == "__main__":
     print("=== SISTEMA STARK MULTIVERSO ===")
     for nombre in universos:

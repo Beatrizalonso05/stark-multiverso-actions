@@ -5,6 +5,7 @@ from multiverso import (
     contar_heroes,
     agregar_heroe,
     existe_heroe,
+    eliminar_heroe,
     universos
 )
 
@@ -71,6 +72,28 @@ class TestMultiverso(unittest.TestCase):
         self.assertEqual(
             contar_heroes("Tierra-Asgard"), 3
         )
+
+    def test_eliminar_heroe_normal(self):
+        resultado = eliminar_heroe("Tierra-616", "Thor")
+        self.assertTrue(resultado)
+        self.assertFalse(existe_heroe("Tierra-616", "Thor"))
+        self.assertEqual(contar_heroes("Tierra-616"), 2)
+
+    def test_eliminar_ultimo_heroe(self):
+        eliminar_heroe("Tierra-838", "Doctor Strange")
+        resultado = eliminar_heroe("Tierra-838", "Capitana Marvel")
+        self.assertTrue(resultado)
+        self.assertEqual(obtener_heroes("Tierra-838"), [])
+
+    def test_eliminar_heroe_inexistente(self):
+        resultado = eliminar_heroe("Tierra-616", "Batman")
+        self.assertFalse(resultado)
+        self.assertEqual(contar_heroes("Tierra-616"), 3)
+
+    def test_eliminar_en_universo_inexistente(self):
+        resultado = eliminar_heroe("Tierra-999", "Thor")
+        self.assertFalse(resultado)
+        self.assertNotIn("Tierra-999", universos)
 
 
 if __name__ == "__main__":
